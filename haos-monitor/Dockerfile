@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/home-assistant/amd64-base:3.24
+ARG BUILD_FROM=ghcr.io/home-assistant/amd64-base:3.25
 FROM ${BUILD_FROM}
 
 # python3 only for the GUI server: its skeleton is stdlib-only and the browser lib is vendored, nothing is downloaded

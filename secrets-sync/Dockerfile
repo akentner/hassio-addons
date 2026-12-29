@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/home-assistant/amd64-base:3.24
+ARG BUILD_FROM=ghcr.io/home-assistant/amd64-base:3.25
 FROM ${BUILD_FROM}
 
 ARG BW_CLI_VERSION=2026.11.2

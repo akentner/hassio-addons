@@ -3,7 +3,7 @@
 # Global ARGs must be declared before the first FROM so they can be referenced
 # inside the FROM instructions below (mirror terraform-bridge/Dockerfile L1-7
 # pattern).
-ARG BUILD_FROM=ghcr.io/home-assistant/amd64-base:3.24
+ARG BUILD_FROM=ghcr.io/home-assistant/amd64-base:3.25
 ARG RUNNER_VERSION=dev
 ARG TOFU_VERSION=1.10.6
 

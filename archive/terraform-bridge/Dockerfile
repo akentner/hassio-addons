@@ -2,7 +2,7 @@
 
 # Global ARGs must be declared before the first FROM so they can be referenced
 # inside the FROM instructions below (mirror authentik/Dockerfile L1-3 pattern).
-ARG BUILD_FROM=ghcr.io/home-assistant/amd64-base:3.24
+ARG BUILD_FROM=ghcr.io/home-assistant/amd64-base:3.25
 ARG BRIDGE_VERSION=dev
 
 # Stage 1: Go build — produces a static binary that runs on Alpine/musl with

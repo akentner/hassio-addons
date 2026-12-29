@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/home-assistant/amd64-base:3.24
+ARG BUILD_FROM=ghcr.io/home-assistant/amd64-base:3.25
 FROM ${BUILD_FROM}
 
 # git-daemon carries git-http-backend on Alpine; python3 runs init, sync, access store and CLI
