@@ -1,5 +1,5 @@
 build_from:
-  amd64: "ghcr.io/home-assistant/amd64-base:3.24"
+  amd64: "ghcr.io/home-assistant/amd64-base:3.25"
 
 # No downloaded upstream binary to pin (CUPS/Avahi come from apk, D-06) — this
 # VERSION arg is the add-on's own release version, required by
