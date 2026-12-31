@@ -100,8 +100,8 @@ RUN curl -fsSL "https://github.com/tsl0922/ttyd/releases/download/${TTYD_VERSION
 # hc-tui — terminal UI for herdr-core (spaces, tabs, panes); the entry point of the web terminal and of SSH logins
 # (via coding-assistants-attach). Static musl release binary, Apache-2.0. The digest is the GitHub release asset digest
 # of tag v<version> (also listed in the release's sha256sums.txt).
-ARG HC_TUI_VERSION=0.1.27
-ARG HC_TUI_SHA256_X86_64=673a1fa453c5be593057db7edbdcded98f99a9ecbb2072b4e71bd1e4c16a90f9
+ARG HC_TUI_VERSION=0.1.66
+ARG HC_TUI_SHA256_X86_64=0dd8da5c44681b8a5ce34618c58a000081a3178a8b229f0037ce88fe0505491d
 RUN mkdir -p /tmp/hc-tui /usr/share/doc/hc-tui \
     && curl -fsSL \
         "https://github.com/followcat/hc-tui/releases/download/v${HC_TUI_VERSION}/hc-tui-${HC_TUI_VERSION}-x86_64-unknown-linux-musl.tar.gz" \
@@ -187,8 +187,8 @@ RUN mkdir -p /tmp/eza \
     && rm -rf /tmp/eza
 
 # delta — git diff pager with syntax highlighting (glibc build)
-ARG DELTA_VERSION=0.25.0
-ARG DELTA_SHA256_X86_64=a2d476b8091d655b8d4b5097935a01849938d16864548ac2cfd4191ebe240752
+ARG DELTA_VERSION=0.26.3
+ARG DELTA_SHA256_X86_64=ed6731aac082ff1007f884aba210a71a846bd2b94e31ddba6d2f7ead9008b916
 RUN mkdir -p /tmp/delta \
     && curl -fsSL \
         "https://github.com/dandavison/delta/releases/download/${DELTA_VERSION}/delta-${DELTA_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
@@ -221,8 +221,8 @@ RUN curl -fsSL \
     && rm /tmp/yazi.zip
 
 # atuin — shell history with TUI search; glibc release requires GLIBC_2.39 (Bookworm has 2.36), use musl build
-ARG ATUIN_VERSION=18.29.0
-ARG ATUIN_SHA256_X86_64=69b19c4b4eed11dcea413d1b43364cb0b31b649b9fc82ebd16d55b1f7e03eb74
+ARG ATUIN_VERSION=18.30.1
+ARG ATUIN_SHA256_X86_64=1862036655b3aa6d36089a007972654a07033546036a7e9a3f8f2eabf9b6fce8
 RUN mkdir -p /tmp/atuin \
     && curl -fsSL \
         "https://github.com/atuinsh/atuin/releases/download/v${ATUIN_VERSION}/atuin-x86_64-unknown-linux-musl.tar.gz" \
@@ -327,8 +327,8 @@ RUN npm install -g fx mcp-server-mysql \
 # Renovate bumps CODEX_VERSION only — refresh the digests with internal/update-codex-pins.sh. Keep the package layout:
 # bin/ contains the CLI and tool hosts; codex-resources/ includes bubblewrap. State lives in CODEX_HOME=/data/.codex.
 ARG CODEX_VERSION=0.180.0
-ARG CODEX_SHA256_X86_64=c354d08714521549f1b7f68de00c1eceab1672ef621f421e803ba056a7a51013
-ARG CODEX_SHA256_AARCH64=9f1bb312a958178ac3e08a1cadb39a9f1a7eaa8db49de69108e53c4500a5e90a
+ARG CODEX_SHA256_X86_64=2cb8bcc392ab7d5a18e767bbd7350fbd88d499ada25d6ba7baaf33dc10b70cb2
+ARG CODEX_SHA256_AARCH64=bb96fb69894e0047233cb116a231cb14048c48245dd3a78cc4133925e5c580d8
 RUN ARCH=$(uname -m) \
     && case "${ARCH}" in \
         x86_64) CODEX_SHA256="${CODEX_SHA256_X86_64}" ;; \

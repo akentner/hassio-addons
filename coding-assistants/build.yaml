@@ -7,8 +7,8 @@ build_from:
 args:
   VERSION: "1.3.3"
   CODEX_VERSION: "0.180.0"
-  CODEX_SHA256_X86_64: "c354d08714521549f1b7f68de00c1eceab1672ef621f421e803ba056a7a51013"
-  CODEX_SHA256_AARCH64: "9f1bb312a958178ac3e08a1cadb39a9f1a7eaa8db49de69108e53c4500a5e90a"
+  CODEX_SHA256_X86_64: "2cb8bcc392ab7d5a18e767bbd7350fbd88d499ada25d6ba7baaf33dc10b70cb2"
+  CODEX_SHA256_AARCH64: "bb96fb69894e0047233cb116a231cb14048c48245dd3a78cc4133925e5c580d8"
   # Pinned release tools: the Dockerfile ARG defaults are mirrored 1:1. Renovate bumps *_VERSION (annotations below);
   # the refresh-pins.yml workflow refreshes digests and Dockerfile (internal/update-tool-pins.sh) on Renovate PRs.
   # renovate: datasource=github-releases depName=mikefarah/yq extractVersion=^v(?<version>.+)$
@@ -29,7 +29,7 @@ args:
   HC_SHA256_AARCH64: "7ea2d4a3ed1d5b8b93331f72666aabf6e219dc73c1791a84ab4ff4a6ef93483d"
   # renovate: datasource=github-releases depName=followcat/hc-tui extractVersion=^v(?<version>.+)$
   HC_TUI_VERSION: "0.1.66"
-  HC_TUI_SHA256_X86_64: "673a1fa453c5be593057db7edbdcded98f99a9ecbb2072b4e71bd1e4c16a90f9"
+  HC_TUI_SHA256_X86_64: "0dd8da5c44681b8a5ce34618c58a000081a3178a8b229f0037ce88fe0505491d"
   # renovate: datasource=github-releases depName=dmtrKovalenko/fff extractVersion=^v(?<version>.+)$
   FFF_VERSION: "0.12.1"
   FFF_SHA256_X86_64: "8d2867452af8f10defa8b3c97bb2474ffcd8faed85cf0bc7a7fb0afeefa2abc3"
@@ -38,7 +38,7 @@ args:
   EZA_SHA256_X86_64: "35c70c5c43c29108075e58b893234c67ef585f0b53a7eaf8e9e7d4eec9f339b4"
   # renovate: datasource=github-releases depName=dandavison/delta
   DELTA_VERSION: "0.26.3"
-  DELTA_SHA256_X86_64: "a2d476b8091d655b8d4b5097935a01849938d16864548ac2cfd4191ebe240752"
+  DELTA_SHA256_X86_64: "ed6731aac082ff1007f884aba210a71a846bd2b94e31ddba6d2f7ead9008b916"
   # renovate: datasource=github-releases depName=Wilfred/difftastic
   DIFFTASTIC_VERSION: "0.72.0"
   DIFFTASTIC_SHA256_X86_64: "33ea1f003081e9f2422299a434e6040c89085bd9f102b08f3fe30393720d5d4a"
@@ -47,7 +47,7 @@ args:
   YAZI_SHA256_X86_64: "9b9c39decccf8cb0ff53a7d637d38f8a79d93bbd0099f4ea9c619ef6bb392f5d"
   # renovate: datasource=github-releases depName=atuinsh/atuin extractVersion=^v(?<version>.+)$
   ATUIN_VERSION: "18.30.1"
-  ATUIN_SHA256_X86_64: "69b19c4b4eed11dcea413d1b43364cb0b31b649b9fc82ebd16d55b1f7e03eb74"
+  ATUIN_SHA256_X86_64: "1862036655b3aa6d36089a007972654a07033546036a7e9a3f8f2eabf9b6fce8"
   # renovate: datasource=github-releases depName=tealdeer-rs/tealdeer extractVersion=^v(?<version>.+)$
   TEALDEER_VERSION: "1.9.1"
   TEALDEER_SHA256_X86_64: "5a9c3f0691b9cf375ee5c99de802885f3d50498cf686a539e2ddda028eb6b4f6"
