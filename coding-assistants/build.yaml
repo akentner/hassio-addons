@@ -37,7 +37,7 @@ args:
   EZA_VERSION: "0.23.5"
   EZA_SHA256_X86_64: "35c70c5c43c29108075e58b893234c67ef585f0b53a7eaf8e9e7d4eec9f339b4"
   # renovate: datasource=github-releases depName=dandavison/delta
-  DELTA_VERSION: "0.25.0"
+  DELTA_VERSION: "0.26.3"
   DELTA_SHA256_X86_64: "a2d476b8091d655b8d4b5097935a01849938d16864548ac2cfd4191ebe240752"
   # renovate: datasource=github-releases depName=Wilfred/difftastic
   DIFFTASTIC_VERSION: "0.72.0"
@@ -46,7 +46,7 @@ args:
   YAZI_VERSION: "26.9.1"
   YAZI_SHA256_X86_64: "9b9c39decccf8cb0ff53a7d637d38f8a79d93bbd0099f4ea9c619ef6bb392f5d"
   # renovate: datasource=github-releases depName=atuinsh/atuin extractVersion=^v(?<version>.+)$
-  ATUIN_VERSION: "18.29.0"
+  ATUIN_VERSION: "18.30.1"
   ATUIN_SHA256_X86_64: "69b19c4b4eed11dcea413d1b43364cb0b31b649b9fc82ebd16d55b1f7e03eb74"
   # renovate: datasource=github-releases depName=tealdeer-rs/tealdeer extractVersion=^v(?<version>.+)$
   TEALDEER_VERSION: "1.9.1"
