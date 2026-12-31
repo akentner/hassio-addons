@@ -1,3 +1,37 @@
+This release lets server admins ask existing users to accept the terms of service, and to accept them again whenever
+they change (`terms-last-updated`, `terms-accept-deadline`). The web app now asks for a login when a protected topic is
+opened by its URL, and shows the server version to admins. It is also a security release: a crafted regular expression
+in a message template can no longer exhaust the server's memory. Upgrading is recommended.
+
+**Security:**
+
+- Reject message template regular expressions whose instruction count multiplied by their capture group count is too
+  large, so a crafted pattern can no longer make a single publish allocate tens of megabytes and let a short burst
+  exhaust a small server's memory
+  ([GHSA-gmvg-72jh-7qq2](https://github.com/binwiederhier/ntfy/security/advisories/GHSA-gmvg-72jh-7qq2), thanks to
+  @ashwnn for reporting)
+
+**Features:**
+
+- Add `terms-last-updated` and `terms-accept-deadline` options: existing users are asked in the web app to accept the
+  terms of service, and again whenever the terms change. Accounts that have not accepted them by the deadline cannot
+  publish or subscribe until they do. Unset by default, so nothing changes for existing servers. See
+  [terms of service](https://docs.ntfy.sh/config/#terms-of-service)
+  ([#2389](https://github.com/binwiederhier/ntfy/pull/2389))
+
+**Bug fixes + maintenance:**
+
+- Add Prometheus metrics for per-device Firebase delivery: device registrations by result, devices per message, the send
+  queue's depth and wait, and FCM send and device lookup durations
+  ([#2329](https://github.com/binwiederhier/ntfy/pull/2329))
+- Web app: ask for a login when opening a protected topic by its URL, instead of showing a topic that never connects; if
+  the logged-in user has no access, say so. Topics that anyone can publish to, but not read, ask for a login as well
+  ([#1502](https://github.com/binwiederhier/ntfy/issues/1502), [#2384](https://github.com/binwiederhier/ntfy/pull/2384),
+  thanks to @TheDcoder for reporting and @ilias-t for the fix)
+- Web app: show the server version to admins at the bottom of the sidebar
+  ([#2103](https://github.com/binwiederhier/ntfy/issues/2103), [#2307](https://github.com/binwiederhier/ntfy/pull/2307),
+  thanks to @James-Oakley for reporting and @jsrkamal2002 for the contribution)
+
 This release adds notification search to the web app and fixes web push for long messages and for Firefox for Android.
 It is also a security release: password reset links no longer work once the password or the recovery e-mail address has
 changed, and `ntfy subscribe --poll --from-config` no longer sends one subscription's credentials to the others.
