@@ -149,5 +149,5 @@ Add to `mcp_servers` in the add-on options:
 `DB_PATH` must point to a writable location. `/data/` is the add-on persistent storage. Set `MQTT_USERNAME` and
 `MQTT_PASSWORD` env entries if your MQTT broker requires authentication.
 
-> Note: MCP2ZigBee2MQTT is built from the upstream `main` branch at Docker build time. There are no versioned releases —
-> the installed version reflects the state of the upstream repo at the time the add-on image was built.
+> Note: MCP2ZigBee2MQTT has no versioned releases. The add-on builds a pinned upstream commit (`MCP2ZIGBEE_REF` in
+> `build.yaml`) with the dependencies from its lockfile.

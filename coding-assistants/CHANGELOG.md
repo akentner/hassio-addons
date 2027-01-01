@@ -17,6 +17,14 @@ This add-on has no upstream — every entry below is hand-written by the maintai
 - delta 0.23.0 → 0.25.0 (SHA256 pin refreshed).
 - atuin 18.26.0 → 18.29.0 (SHA256 pin refreshed).
 - lazygit 0.67.0 → 0.69.0 (SHA256 pin refreshed).
+- codex 0.174.0 → 0.180.0 (SHA256 pins refreshed).
+- hc-tui 0.1.27 → 0.1.66 (SHA256 pin refreshed).
+- MCP2ZigBee2MQTT is built from a pinned upstream commit and its lockfile instead of the `main` branch.
+
+### Fixed
+
+- The image build failed because npm did not run the install script of `better-sqlite3`, and that script no longer
+  compiles anything while a prebuild exists. It is now approved for the locked version and forced to build from source.
 
 ## [1.3.3.22] - 2026-12-08
 

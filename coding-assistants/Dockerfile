@@ -100,8 +100,8 @@ RUN curl -fsSL "https://github.com/tsl0922/ttyd/releases/download/${TTYD_VERSION
 # hc-tui — terminal UI for herdr-core (spaces, tabs, panes); the entry point of the web terminal and of SSH logins
 # (via coding-assistants-attach). Static musl release binary, Apache-2.0. The digest is the GitHub release asset digest
 # of tag v<version> (also listed in the release's sha256sums.txt).
-ARG HC_TUI_VERSION=0.1.27
-ARG HC_TUI_SHA256_X86_64=673a1fa453c5be593057db7edbdcded98f99a9ecbb2072b4e71bd1e4c16a90f9
+ARG HC_TUI_VERSION=0.1.66
+ARG HC_TUI_SHA256_X86_64=0dd8da5c44681b8a5ce34618c58a000081a3178a8b229f0037ce88fe0505491d
 RUN mkdir -p /tmp/hc-tui /usr/share/doc/hc-tui \
     && curl -fsSL \
         "https://github.com/followcat/hc-tui/releases/download/v${HC_TUI_VERSION}/hc-tui-${HC_TUI_VERSION}-x86_64-unknown-linux-musl.tar.gz" \
@@ -150,23 +150,29 @@ RUN curl -fsSL \
     && echo "${FFF_SHA256_X86_64}  /usr/local/bin/fff-mcp" | sha256sum -c - \
     && chmod +x /usr/local/bin/fff-mcp
 
-# MCP2ZigBee2MQTT — Zigbee2MQTT MCP server for AI assistants (TypeScript, no releases — build from main)
+# MCP2ZigBee2MQTT — Zigbee2MQTT MCP server for AI assistants (TypeScript, no releases — pinned to a full upstream commit;
+# dependencies come from the upstream lockfile via `npm ci`).
+# better-sqlite3 is compiled from source here. Its install script (the implicit `node-gyp rebuild`) is the only one that
+# is approved, bound to the locked version: a new MCP2ZIGBEE_REF with another version needs a new approval. Since 13.x
+# the package ships prebuilds and binding.gyp turns that rebuild into a no-op, hence npm_config_force_build=1.
 # g++ is the only extra build dep (python3 and make are already installed above). The final layer must hold nothing but
 # the built server: g++ is purged again, and everything the build leaves behind outside /opt/mcp2zigbee2mqtt is removed
-# in the same RUN (npm cache ~80 MB, node-gyp's Node headers ~60 MB, V8 compile cache). better-sqlite3 is compiled from
-# source here; only its .node binary is loaded at runtime, so its vendored SQLite sources and the object files of the
-# build are dropped. The final check opens an in-memory database through the compiled binding.
+# in the same RUN (npm cache, node-gyp's Node headers, V8 compile cache). Only the compiled .node binary is loaded at
+# runtime, so the prebuilds, the vendored SQLite sources and the object files of the build are dropped. The final check
+# opens an in-memory database through the compiled binding.
+ARG MCP2ZIGBEE_REF=d6aee7f791c6a76ff0e1a0a02b435e5054786db5
 # hadolint ignore=DL3003,DL3008
 RUN apt-get update && apt-get install -y --no-install-recommends g++ \
     && mkdir -p /opt/mcp2zigbee2mqtt \
-    && curl -fsSL "https://github.com/ichbinder/MCP2ZigBee2MQTT/archive/refs/heads/main.tar.gz" \
+    && curl -fsSL "https://github.com/ichbinder/MCP2ZigBee2MQTT/archive/${MCP2ZIGBEE_REF}.tar.gz" \
         | tar xz -C /opt/mcp2zigbee2mqtt --strip-components=1 \
     && (cd /opt/mcp2zigbee2mqtt \
-        && npm install \
+        && npm pkg set --json 'allowScripts={"better-sqlite3@13.2.0":true}' \
+        && npm_config_force_build=1 npm ci \
         && npm run build \
         && npm prune --omit=dev \
         && test -f node_modules/better-sqlite3/build/Release/better_sqlite3.node \
-        && rm -rf node_modules/better-sqlite3/deps node_modules/better-sqlite3/src \
+        && rm -rf node_modules/better-sqlite3/deps node_modules/better-sqlite3/src node_modules/better-sqlite3/prebuilds \
             node_modules/better-sqlite3/build/Release/obj* node_modules/better-sqlite3/build/Release/.deps \
             node_modules/better-sqlite3/build/deps node_modules/better-sqlite3/build/Makefile \
             node_modules/better-sqlite3/build/*.target.mk node_modules/better-sqlite3/build/gyp-mac-tool \
@@ -327,8 +333,8 @@ RUN npm install -g fx mcp-server-mysql \
 # Renovate bumps CODEX_VERSION only — refresh the digests with internal/update-codex-pins.sh. Keep the package layout:
 # bin/ contains the CLI and tool hosts; codex-resources/ includes bubblewrap. State lives in CODEX_HOME=/data/.codex.
 ARG CODEX_VERSION=0.180.0
-ARG CODEX_SHA256_X86_64=c354d08714521549f1b7f68de00c1eceab1672ef621f421e803ba056a7a51013
-ARG CODEX_SHA256_AARCH64=9f1bb312a958178ac3e08a1cadb39a9f1a7eaa8db49de69108e53c4500a5e90a
+ARG CODEX_SHA256_X86_64=2cb8bcc392ab7d5a18e767bbd7350fbd88d499ada25d6ba7baaf33dc10b70cb2
+ARG CODEX_SHA256_AARCH64=bb96fb69894e0047233cb116a231cb14048c48245dd3a78cc4133925e5c580d8
 RUN ARCH=$(uname -m) \
     && case "${ARCH}" in \
         x86_64) CODEX_SHA256="${CODEX_SHA256_X86_64}" ;; \
