@@ -29,7 +29,7 @@ args:
   HC_SHA256_AARCH64: "7ea2d4a3ed1d5b8b93331f72666aabf6e219dc73c1791a84ab4ff4a6ef93483d"
   # renovate: datasource=github-releases depName=followcat/hc-tui extractVersion=^v(?<version>.+)$
   HC_TUI_VERSION: "0.1.68"
-  HC_TUI_SHA256_X86_64: "0dd8da5c44681b8a5ce34618c58a000081a3178a8b229f0037ce88fe0505491d"
+  HC_TUI_SHA256_X86_64: "3c6c0b774e1c489eab4b4c87a69fac1b7f48fb3e54868da03a88d098af0ab263"
   # renovate: datasource=github-releases depName=dmtrKovalenko/fff extractVersion=^v(?<version>.+)$
   FFF_VERSION: "0.12.1"
   FFF_SHA256_X86_64: "8d2867452af8f10defa8b3c97bb2474ffcd8faed85cf0bc7a7fb0afeefa2abc3"
