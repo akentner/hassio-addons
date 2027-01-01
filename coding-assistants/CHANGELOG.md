@@ -7,6 +7,13 @@ This add-on has no upstream — every entry below is hand-written by the maintai
 
 ## [Unreleased]
 
+## [1.3.3.24] - 2026-12-31
+
+### Changed
+
+- delta 0.25.0 → 0.26.3 (SHA256 pin refreshed).
+- atuin 18.29.0 → 18.30.1 (SHA256 pin refreshed).
+
 ## [1.3.3.23] - 2026-12-25
 
 ### Changed

@@ -193,8 +193,8 @@ RUN mkdir -p /tmp/eza \
     && rm -rf /tmp/eza
 
 # delta — git diff pager with syntax highlighting (glibc build)
-ARG DELTA_VERSION=0.25.0
-ARG DELTA_SHA256_X86_64=a2d476b8091d655b8d4b5097935a01849938d16864548ac2cfd4191ebe240752
+ARG DELTA_VERSION=0.26.3
+ARG DELTA_SHA256_X86_64=ed6731aac082ff1007f884aba210a71a846bd2b94e31ddba6d2f7ead9008b916
 RUN mkdir -p /tmp/delta \
     && curl -fsSL \
         "https://github.com/dandavison/delta/releases/download/${DELTA_VERSION}/delta-${DELTA_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
@@ -227,8 +227,8 @@ RUN curl -fsSL \
     && rm /tmp/yazi.zip
 
 # atuin — shell history with TUI search; glibc release requires GLIBC_2.39 (Bookworm has 2.36), use musl build
-ARG ATUIN_VERSION=18.29.0
-ARG ATUIN_SHA256_X86_64=69b19c4b4eed11dcea413d1b43364cb0b31b649b9fc82ebd16d55b1f7e03eb74
+ARG ATUIN_VERSION=18.30.1
+ARG ATUIN_SHA256_X86_64=1862036655b3aa6d36089a007972654a07033546036a7e9a3f8f2eabf9b6fce8
 RUN mkdir -p /tmp/atuin \
     && curl -fsSL \
         "https://github.com/atuinsh/atuin/releases/download/v${ATUIN_VERSION}/atuin-x86_64-unknown-linux-musl.tar.gz" \
