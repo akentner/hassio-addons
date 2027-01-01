@@ -7,8 +7,8 @@ build_from:
 args:
   VERSION: "1.3.3"
   CODEX_VERSION: "0.180.0"
-  CODEX_SHA256_X86_64: "c354d08714521549f1b7f68de00c1eceab1672ef621f421e803ba056a7a51013"
-  CODEX_SHA256_AARCH64: "9f1bb312a958178ac3e08a1cadb39a9f1a7eaa8db49de69108e53c4500a5e90a"
+  CODEX_SHA256_X86_64: "2cb8bcc392ab7d5a18e767bbd7350fbd88d499ada25d6ba7baaf33dc10b70cb2"
+  CODEX_SHA256_AARCH64: "bb96fb69894e0047233cb116a231cb14048c48245dd3a78cc4133925e5c580d8"
   # Pinned release tools: the Dockerfile ARG defaults are mirrored 1:1. Renovate bumps *_VERSION (annotations below);
   # the refresh-pins.yml workflow refreshes digests and Dockerfile (internal/update-tool-pins.sh) on Renovate PRs.
   # renovate: datasource=github-releases depName=mikefarah/yq extractVersion=^v(?<version>.+)$
@@ -29,7 +29,7 @@ args:
   HC_SHA256_AARCH64: "7ea2d4a3ed1d5b8b93331f72666aabf6e219dc73c1791a84ab4ff4a6ef93483d"
   # renovate: datasource=github-releases depName=followcat/hc-tui extractVersion=^v(?<version>.+)$
   HC_TUI_VERSION: "0.1.66"
-  HC_TUI_SHA256_X86_64: "673a1fa453c5be593057db7edbdcded98f99a9ecbb2072b4e71bd1e4c16a90f9"
+  HC_TUI_SHA256_X86_64: "0dd8da5c44681b8a5ce34618c58a000081a3178a8b229f0037ce88fe0505491d"
   # renovate: datasource=github-releases depName=dmtrKovalenko/fff extractVersion=^v(?<version>.+)$
   FFF_VERSION: "0.12.1"
   FFF_SHA256_X86_64: "8d2867452af8f10defa8b3c97bb2474ffcd8faed85cf0bc7a7fb0afeefa2abc3"
@@ -54,6 +54,9 @@ args:
   # renovate: datasource=github-releases depName=jesseduffield/lazygit extractVersion=^v(?<version>.+)$
   LAZYGIT_VERSION: "0.69.0"
   LAZYGIT_SHA256_X86_64: "d4455e225c3bf0647175fec5469ba0bd0e356f165d6606c0ea7691d7d1f08108"
+  # MCP2ZigBee2MQTT: full upstream commit, upstream has no releases. Not bumped by Renovate. Check the better-sqlite3
+  # version in the upstream lockfile against the allowScripts entry in the Dockerfile when moving it.
+  MCP2ZIGBEE_REF: "d6aee7f791c6a76ff0e1a0a02b435e5054786db5"
   # Ovis (fork akentner/ovis, branch feat/base-path, rebased onto upstream main 71d486632): the full commit, no release
   # tag exists. Not bumped by Renovate; return to an upstream release once the base path lands there (issue
   # devswha/ovis#5316).
